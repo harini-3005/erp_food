@@ -1,0 +1,6 @@
+{
+  "name": "Food Industry ERP",
+  "description": "Production-ready Food Industry ERP Management System featuring dashboard analytics, employee tracking, supplier management, raw materials, inventory controls, recipe/BOM product catalog, production planning, order management, quality control, and report exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
