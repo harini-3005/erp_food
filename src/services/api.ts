@@ -734,7 +734,7 @@ export const logAudit = (action: string, module: string, details: string) => {
 const mockApi = {
   get: async (url: string): Promise<any> => {
     await delay();
-    
+
     // Auth route check
     if (url === '/auth/me') {
       const user = getLoggedUser();
@@ -808,7 +808,7 @@ const mockApi = {
       // Accept any password, check email
       const employees = getStorageItem<Employee[]>('employees', INITIAL_EMPLOYEES);
       const matchedEmp = employees.find(e => e.email.toLowerCase() === email.toLowerCase());
-      
+
       let matchedUser: User;
       if (matchedEmp) {
         matchedUser = {
@@ -969,7 +969,7 @@ const mockApi = {
       if (batch) {
         batch.status = newRecord.status === 'Approved' ? 'QC Approved' : 'QC Failed';
         setStorageItem('production_batches', batches);
-        
+
         // If approved, add produced quantity to Product stock
         if (newRecord.status === 'Approved') {
           const products = getStorageItem<Product[]>('products', INITIAL_PRODUCTS);
@@ -1139,7 +1139,7 @@ const mockApi = {
       const batches = getStorageItem<ProductionBatch[]>('production_batches', INITIAL_PRODUCTION_BATCHES);
       const index = batches.findIndex(b => b.id === id);
       if (index === -1) throw new Error('Production batch not found');
-      
+
       const prevStatus = batches[index].status;
       batches[index] = {
         ...batches[index],
@@ -1195,7 +1195,7 @@ const mockApi = {
       const orders = getStorageItem<Order[]>('orders', INITIAL_ORDERS);
       const index = orders.findIndex(o => o.id === id);
       if (index === -1) throw new Error('Order not found');
-      
+
       const prevOrderStatus = orders[index].orderStatus;
       orders[index] = { ...orders[index], ...data };
 
@@ -1321,8 +1321,10 @@ const mockApi = {
 import axios from 'axios';
 
 const axiosInstance = axios.create({
-  baseURL: 'http://192.168.0.101:8000',
+  baseURL: "http://127.0.0.1:8000",
+
 });
+
 
 // We only keep the UNINTEGRATED modules pointing to the local mock
 const NON_INTEGRATED_PREFIXES = [
